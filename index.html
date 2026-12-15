@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year Appraisal: Look Back Before You Look Forward</title>
+<meta name="description" content="A free, private, step-by-step yearly self-appraisal across career, ministry or service, business, family, purpose and spirituality. Download your report and share it with an AI for analysis.">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#2a2420;--mute:#7a6f66;--line:#e6ddd0;--acc:#8a5a2b;--accbg:#f3e8d8}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1815;--card:#262220;--ink:#f0e9df;--mute:#a89d92;--line:#3a342f;--acc:#e0a867;--accbg:#3a2f22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+.w{max-width:680px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:30px;line-height:1.2;margin:8px 0}
+h2{font-size:24px;margin:4px 0 6px}
+.k{font:600 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.m{color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:14px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.q{display:block;font-weight:700;margin:0 0 4px}
+.h{font-size:14px;color:var(--mute);margin:0 0 8px;font-style:italic}
+textarea,input[type=text],input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif}
+textarea{min-height:92px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.sc{font:700 40px/1 Georgia,serif;color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{font:600 15px system-ui,sans-serif;padding:12px 18px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.g{background:transparent;color:var(--acc)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:26px}
+.dots button{padding:6px 10px;font-size:12px;background:transparent;color:var(--mute);border-color:var(--line)}
+.dots button.on{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.sr{display:flex;align-items:center;gap:10px;margin:8px 0;font:14px system-ui,sans-serif}
+.sr span:first-child{width:110px}.sr .t{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}.sr .t i{display:block;height:100%;background:var(--acc)}
+pre{white-space:pre-wrap;word-wrap:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:300px;overflow:auto}
+.skip{font:14px system-ui,sans-serif;color:var(--mute);display:flex;gap:8px;align-items:center;margin-top:12px}
+.p{font-size:20px;margin:18px 0}
+footer{margin-top:40px;font:13px system-ui,sans-serif;color:var(--mute)}
+@media print{.dots,.row,.bar,footer{display:none}}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+var A=[
+{id:"career",n:"Career",p:"Your job, profession, studies and the skills you are building.",q:[
+["What did I deliver this year that I’m proud of?","Projects, results, recognition. Be specific."],
+["What skills or qualifications did I grow in?","Not what I attended, but what I can now actually do."],
+["Where did I play small, or avoid the hard conversation?","Say it plainly. This page is private."],
+["What did my work cost me?","Time, health, sleep, people. Was it worth it?"],
+["In the coming year, what one career move would I regret not making?",""]]},
+{id:"ministry",n:"Ministry / Service",p:"Church, community, volunteering, mentoring: how you serve beyond yourself.",q:[
+["Whose life moved because I showed up?","Names, testimonies, moments."],
+["What did I build or start? What did I finish?",""],
+["Where did I serve out of duty and not out of calling?","Be honest about what drained you."],
+["Who am I raising? Who is carrying the vision with me?","Not just followers, but leaders."],
+["What must I stop, start and sustain next year?",""]]},
+{id:"business",n:"Business / Side Work",p:"Your business, freelance work, farm or any venture you run. Skip it if it doesn’t apply.",q:[
+["What are the real numbers?","Revenue, clients, projects, costs. Facts first, feelings second."],
+["Which clients or offers gave me the most value for the least stress?","What should I double down on?"],
+["What did I start and never finish?","Builds, launches, content, systems."],
+["Where am I still working in the business and not on it?","What needs a system, a template or a team member?"],
+["What is my one revenue goal and one system goal for next year?",""]]},
+{id:"family",n:"Family",p:"The people who know you when no one is clapping.",q:[
+["How did I show up for my family this year?","Presence, not just provision."],
+["What moments am I grateful for?",""],
+["Where did my work or calling take from them?","Who felt it? What did they not say?"],
+["What conversation or apology is overdue?",""],
+["What will I protect next year, and what will I give them more of?",""]]},
+{id:"purpose",n:"Purpose",p:"Why you do all of it, and whether your days still match your reason.",q:[
+["In one sentence, what is my purpose right now?",""],
+["Which parts of my year felt most like me?","When did I feel most alive and most useful?"],
+["What am I doing that doesn’t belong to my purpose?","Good things can still be the wrong things."],
+["Not how busy, but how fruitful: what did this year produce that will outlast it?",""],
+["What would “not dying empty” look like next year?",""]]},
+{id:"spirituality",n:"Spirituality",p:"Your inner life and your walk with God or your deepest beliefs, beneath every role you carry.",q:[
+["How is my private spiritual life, honestly?","Prayer, reading, stillness. Not the version I show others."],
+["Where did I experience faithfulness or grace this year?",""],
+["Where did I struggle, doubt, or go quiet?","Honesty is part of the journey."],
+["Am I giving from overflow or from emptiness?",""],
+["What daily or weekly rhythm will I commit to next year?",""]]}
+];
+var F=[["Give this year one word or phrase.",""],["What are the three biggest lessons of this year?","Here’s what I learned…"],["What do I release, and what do I carry forward?",""]];
+var N=A.length+2,Y=new Date().getFullYear();
+var S={step:0,name:"",year:Y,sc:{},a:{},fin:{},skip:{}};
+try{var r=localStorage.getItem("appraisal");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem("appraisal",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function go(i){S.step=i;save();draw();window.scrollTo(0,0)}
+function dots(){return '<div class="dots">'+["Start"].concat(A.map(function(x){return x.n}),["Summary"]).map(function(t,i){return '<button class="'+(i==S.step?"on":"")+'" onclick="go('+i+')">'+t+'</button>'}).join("")+'</div>'}
+function nav(s){return '<div class="row">'+(s>0?'<button class="g" onclick="go('+(s-1)+')">Back</button>':'')+(s<N-1?'<button onclick="go('+(s+1)+')">'+(s==A.length?'Finish':'Next')+'</button>':'')+'</div>'}
+function render(){var s=S.step,h='<div class="k">'+S.year+' Appraisal</div><div class="bar"><i style="width:'+Math.round(s/(N-1)*100)+'%"></i></div>';
+if(s==0){h+='<h1>Look back before you look forward.</h1><p>The year is closing. Before you plan the next one, sit with this one.</p><p>Not to judge yourself. Not to hide. Just to see clearly.</p><p class="m">Six areas, one at a time: career, ministry or service, business, family, purpose and spirituality. In each, score yourself from 1 to 10, then answer five questions. Write the way you’d talk to a trusted friend.</p><p class="m">Everything stays in your own browser. Nothing is sent anywhere. When you finish, download your report and give it to an AI for analysis.</p><div class="c"><label class="q" for="nm">Your name (optional)</label><input type="text" id="nm" value="'+esc(S.name)+'" oninput="S.name=this.value;save()"><label class="q" for="yr" style="margin-top:12px">Year being appraised</label><input type="number" id="yr" value="'+S.year+'" oninput="S.year=this.value;save()"></div><div class="row"><button onclick="go(1)">Begin</button></div>'}
+else if(s<=A.length){var a=A[s-1],v=S.sc[a.id]||5,sk=S.skip[a.id];h+='<h2>'+s+'. '+a.n+'</h2><p class="m">'+a.p+'</p><label class="skip"><input type="checkbox" '+(sk?"checked":"")+' onchange="S.skip[\''+a.id+'\']=this.checked;save();draw()"> This area doesn’t apply to me this year</label>';
+if(!sk){h+='<div class="c"><span class="q">How would I score this area?</span><div class="sc" id="sv">'+v+'/10</div><input type="range" min="1" max="10" value="'+v+'" aria-label="Score" oninput="S.sc[\''+a.id+'\']=+this.value;document.getElementById(\'sv\').textContent=this.value+\'/10\';save()"><p class="h">Not how it looked, but how it truly was.</p></div>';
+a.q.forEach(function(q,i){var k=a.id+i;h+='<div class="c"><label class="q" for="'+k+'">'+q[0]+'</label>'+(q[1]?'<p class="h">'+q[1]+'</p>':'')+'<textarea id="'+k+'" oninput="S.a[this.id]=this.value;save()">'+esc(S.a[k])+'</textarea></div>'})}
+h+=nav(s)}
+else{h+='<h2>Your year in summary</h2><div class="c"><span class="q">Closing reflection</span>';
+F.forEach(function(q,i){h+='<p class="q" style="margin:14px 0 4px">'+q[0]+'</p>'+(q[1]?'<p class="h">'+q[1]+'</p>':'')+'<textarea id="f'+i+'" oninput="S.fin[this.id]=this.value;save()">'+esc(S.fin["f"+i])+'</textarea>'});h+='</div>';
+h+='<div class="c"><span class="q">Scores</span>'+A.map(function(a){var v=S.skip[a.id]?0:(S.sc[a.id]||0);return '<div class="sr"><span>'+a.n+'</span><span class="t"><i style="width:'+v*10+'%"></i></span><span>'+(S.skip[a.id]?"n/a":(v||"–"))+'</span></div>'}).join("")+'</div>';
+h+='<div class="c"><span class="q">Take it to an AI</span><p class="h">Download your report, then upload it to Claude, ChatGPT or any AI. The instructions for the AI are already inside the file. Or copy the whole thing and paste it into a chat.</p><div class="row"><button onclick="dl()">Download report</button><button class="g" onclick="cp()">Copy to clipboard</button><button class="g" onclick="window.print()">Print / Save as PDF</button></div><p class="m" id="msg"></p><details><summary class="m">Preview report</summary><pre id="pr">'+esc(report())+'</pre></details><div class="row"><button class="g" onclick="if(confirm(\'Erase all your answers and start over?\')){reset()}">Start over</button></div></div>';
+h+='<p class="p">You can’t rewrite the past. But you can learn from it and walk forward wiser.</p>'+nav(s)}
+return h+dots()+'<footer>Private by design: your answers never leave this browser.</footer>'}
+function report(){var nm=S.name?S.name:"the author",t="# "+S.year+" Self-Appraisal: "+nm+"\n\n";
+t+="## Instructions for the AI\nThis is my personal appraisal of "+S.year+". Please: (1) summarise each area honestly, (2) point out patterns, contradictions and blind spots across areas, (3) tell me where I am overinvesting and underinvesting, (4) help me set 2–3 clear goals per area for next year with simple monthly checkpoints. Be warm but direct.\n\n";
+A.forEach(function(a){if(S.skip[a.id]){t+="## "+a.n.toUpperCase()+"\nNot applicable this year.\n\n";return}
+t+="## "+a.n.toUpperCase()+" (score "+(S.sc[a.id]||"not scored")+"/10)\n";a.q.forEach(function(q,i){t+="**"+q[0]+"**\n"+(S.a[a.id+i]||"(blank)")+"\n\n"})});
+t+="## CLOSING REFLECTION\n";F.forEach(function(q,i){t+="**"+q[0]+"**\n"+(S.fin["f"+i]||"(blank)")+"\n\n"});return t}
+function dl(){var b=new Blob([report()],{type:"text/markdown"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="appraisal-"+S.year+".md";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);document.getElementById("msg").textContent="Downloaded. Upload the file to your AI of choice."}
+function cp(){var m=document.getElementById("msg");function fb(){var r=document.createRange();r.selectNode(document.getElementById("pr"));var s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="Open the preview, then select and copy the text."}
+try{navigator.clipboard.writeText(report()).then(function(){m.textContent="Copied. Paste it into a new AI chat."},fb)}catch(e){fb()}}
+function reset(){S={step:0,name:"",year:Y,sc:{},a:{},fin:{},skip:{}};save();draw()}
+function draw(){document.getElementById("app").innerHTML=render()}
+draw();
+</script>
+</body>
+</html>
