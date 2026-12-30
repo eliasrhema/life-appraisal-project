@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Diagnostic Appraisal: Look Back Before You Look Forward</title>
+<meta name="description" content="A free, private yearly life diagnostic across ten areas: spirituality, family, career, ministry, business, purpose, health, wealth, mind and habits. Tap your answers, get scored, compare with your own rating, then download your report for AI analysis.">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#2a2420;--mute:#7a6f66;--line:#e6ddd0;--acc:#8a5a2b;--accbg:#f3e8d8}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1815;--card:#262220;--ink:#f0e9df;--mute:#a89d92;--line:#3a342f;--acc:#e0a867;--accbg:#3a2f22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+.w{max-width:680px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:30px;line-height:1.2;margin:8px 0}
+h2{font-size:24px;margin:4px 0 6px}
+.k{font:600 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.m{color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:14px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.q{display:block;font-weight:700;margin:0 0 8px}
+.h{font-size:14px;color:var(--mute);margin:0 0 8px;font-style:italic}
+textarea,input[type=text],input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif}
+textarea{min-height:80px;resize:vertical}
+input[type=number]{width:90px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.o{display:block;position:relative;margin:6px 0}
+.o input{position:absolute;opacity:0}
+.o span{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:15px system-ui,sans-serif;cursor:pointer}
+.o input:checked+span{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
+.o input:focus-visible+span{outline:2px solid var(--acc)}
+.sc{font:700 40px/1 Georgia,serif;color:var(--acc)}
+.sc small{font:600 14px system-ui,sans-serif;color:var(--mute);margin-left:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{font:600 15px system-ui,sans-serif;padding:12px 18px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.g{background:transparent;color:var(--acc)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:26px}
+.dots button{padding:6px 10px;font-size:12px;background:transparent;color:var(--mute);border-color:var(--line)}
+.dots button.on{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.sr{display:flex;align-items:center;gap:10px;margin:8px 0;font:14px system-ui,sans-serif}
+.sr span:first-child{width:120px}.sr .t{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}.sr .t i{display:block;height:100%;background:var(--acc)}.sr span:last-child{width:110px;text-align:right}
+pre{white-space:pre-wrap;word-wrap:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:300px;overflow:auto}
+.skip{font:14px system-ui,sans-serif;color:var(--mute);display:flex;gap:8px;align-items:center;margin-top:12px}
+.note{background:var(--accbg);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:12px}
+.p{font-size:20px;margin:18px 0}
+footer{margin-top:40px;font:13px system-ui,sans-serif;color:var(--mute)}
+@media print{.dots,.row,.bar,footer{display:none}}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+/* m = multiple choice "question|worst|...|best" scored 1-4; t = short text prompts */
+var A=[
+{id:"spirit",n:"Faith / Spiritual Life",p:"Your inner life and walk with God, or your deepest beliefs.",m:[
+"How often did I pray?|Rarely|A few times a week|Most days|Daily",
+"How often did I read or study scripture or spiritual texts?|Rarely|Monthly|Weekly|Daily",
+"How regularly did I join fellowship or worship?|Rarely|Monthly|Most weeks|Every week",
+"How active was I in spiritual service?|Not active|Occasionally|Regularly|Very active",
+"How clearly did I sense divine guidance and direction?|Not clearly|Sometimes|Often|Very clearly"],
+t:["Where did I see God’s faithfulness this year?","What spiritual rhythm will I commit to next year?"]},
+{id:"family",n:"Relationships & Family",p:"The people close to you and the environment you create around them.",m:[
+"How strong is my inner circle of supportive people?|Weak|Fair|Good|Very strong",
+"How often did I connect with the key people in my life?|Rarely|Monthly|Weekly|Several times a week",
+"How well did I communicate in my closest relationships?|Poorly|Fairly|Well|Very well",
+"How organised and peaceful is my home and workspace?|Chaotic|Somewhat messy|Mostly orderly|Organised and supportive",
+"Did I keep firm boundaries so serving others didn’t drain me?|No|Rarely|Mostly|Consistently"],
+t:["Who do I need to thank or apologise to?","What will I do for my family next year?"]},
+{id:"career",n:"Career / Craft",p:"Your job, profession, studies and skills.",m:[
+"How clear were my career goals for the year?|No goals|Vague|Fairly clear|Written and specific",
+"How often did I review my goals and progress?|Never|Occasionally|Monthly|Weekly",
+"Did I build new skills or qualifications?|No|One small thing|Several|Yes, deliberately",
+"How many income streams do I have?|One, uncertain|One, stable|Two|Three or more",
+"How satisfied am I with my career results?|Unsatisfied|Mixed|Satisfied|Very satisfied"],
+t:["My proudest career win this year was…","One career move I will make next year is…"]},
+{id:"ministry",n:"Ministry / Service",p:"Church, community, volunteering or mentoring.",m:[
+"How consistently did I serve?|Rarely|Occasionally|Regularly|Consistently",
+"Did I see lasting impact in people’s lives?|None|A little|Some clear cases|Many",
+"Am I developing other leaders?|No|Thinking about it|One or two|Several",
+"Did I serve from calling or from duty?|Mostly duty|Half and half|Mostly calling|Fully calling",
+"How well did I protect my own rest while serving?|Not at all|Poorly|Fairly|Well"],
+t:["Name one life that changed because I showed up.","What will I stop, start and sustain next year?"]},
+{id:"business",n:"Business / Side Work",p:"Your business, freelance work, farm or any venture.",m:[
+"How often did I record revenue and expenses?|Never|Rarely|Monthly|Weekly",
+"Compared with last year, my income from it…|Fell|Stayed flat|Grew some|Grew strongly",
+"Do I have repeatable systems (templates, automations, processes)?|None|A few|Most|Fully documented",
+"How clear is my offer and who it serves?|Unclear|Somewhat clear|Clear|Very clear",
+"Of the projects I started, how many did I finish?|Almost none|Some|Most|Nearly all"],
+t:["My best client or result this year was…","My revenue goal for next year is…"]},
+{id:"purpose",n:"Purpose",p:"Why you do what you do.",m:[
+"How clearly can I state my purpose in one sentence?|I can’t|Vaguely|Fairly clearly|Crystal clear",
+"How much of my time went to things that match my purpose?|Little|Some|Most|Almost all",
+"Did I say no to good things that weren’t mine to do?|Never|Rarely|Sometimes|Often",
+"Did I produce something that will outlast this year?|No|A little|Yes, one thing|Yes, several",
+"How fulfilled did I feel this year?|Empty|Mixed|Fulfilled|Deeply fulfilled"],
+t:["My purpose in one sentence is…","What would “not dying empty” look like next year?"]},
+{id:"health",n:"Health & Energy",p:"Your body, rest and energy.",m:[
+"How often did I exercise?|Rarely|Once a week|2–3 times a week|4+ times a week",
+"How consistent was my nutrition?|Inconsistent|Sometimes|Mostly|Consistently",
+"How many hours did I sleep on average?|Under 5|5 to 6|6 to 7|7 to 8",
+"Did I do preventive care (check-ups, tests)?|None|Only when sick|One check-up|Regularly",
+"How were my energy levels?|Low|Up and down|Good|High"],
+t:["A health issue I have been ignoring is…","One health habit I will protect next year is…"]},
+{id:"wealth",n:"Wealth / Finances",p:"What you earn, keep and build.",m:[
+"How often did I record my income and expenses?|Never|Rarely|Monthly|Weekly",
+"Did I follow a budget?|No|Tried and stopped|Mostly|Yes",
+"How often did impulse spending hurt me?|Often|Sometimes|Rarely|Never",
+"Did I save or invest regularly?|No|Occasionally|Most months|Every month",
+"Did I actively build assets or income streams?|No|Thinking about it|Started one|Active in several"],
+t:["Where did my money leak most?","My financial goal for next year is (give a number)…"]},
+{id:"mind",n:"Mind & Emotional Discipline",p:"How you think, what you feed your mind and how you handle pressure.",m:[
+"How often did I reflect or journal?|Never|Rarely|Weekly|Daily",
+"How controlled was my social media use?|Out of control|Often distracted|Mostly controlled|Intentional",
+"How quickly did I recover from setbacks?|Very slowly|Slowly|Quickly|Very quickly",
+"How is my overall outlook?|Negative|Mixed|Mostly positive|Very positive",
+"How well did I manage stress and emotions?|Poorly|Fairly|Well|Very well"],
+t:["What fed my mind most this year?","What will I guard my mind from next year?"]},
+{id:"habits",n:"Habits & Daily Systems",p:"The routines that decide whether everything else lasts.",m:[
+"How many habits did I keep for 3+ months?|None|One|Two or three|Four or more",
+"How often did I start a habit and then stop?|Always|Often|Sometimes|Rarely",
+"How often did I review and track my progress?|Never|Occasionally|Monthly|Weekly",
+"Do I have a daily routine?|None|Loose|Mostly fixed|Fixed",
+"Do I use reminders, automation or accountability?|Not at all|A little|Some|A lot"],
+t:["The habit that stuck, and why, was…","My keystone habit for the first 30 days next year is…"]}
+];
+var R=[["I am grateful for…","Name at least three things."],["What is the biggest lesson of this year?","Here’s what I learned…"],["What strength did I discover in myself?",""],["Give this year one word or phrase.",""],["What do I release, and what do I carry forward?",""]];
+var N=A.length+3,Y=new Date().getFullYear();
+var S={step:0,name:"",year:Y,o:{},sc:{},ly:{},a:{},fin:{},skip:{}};
+try{var r=localStorage.getItem("appraisal3");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem("appraisal3",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function band(v){return v>=8?"Very Strong":v>=6?"Strong":v>=4?"Moderate":v>0?"Weak":""}
+function ar(id){return A.filter(function(a){return a.id==id})[0]}
+function comp(a){var s=0,n=0;a.m.forEach(function(x,i){var v=S.o[a.id+i];if(v){s+=v;n++}});return n?Math.round((s/n-1)/3*9+1):0}
+function ctext(a){var c=comp(a);return c?'Your answers point to <b>'+c+'/10 ('+band(c)+')</b>.':'Answer the questions above to see your score.'}
+function gap(a){var c=comp(a),v=S.sc[a.id];if(!c||!v)return "";var d=v-c;return d>=2?"You rated yourself "+d+" points higher than your answers show. Look again at where intention and behaviour differ.":d<=-2?"You rated yourself lower than your answers show. Give yourself credit where it is earned.":"Your self-rating matches your answers."}
+function go(i){S.step=i;save();draw();window.scrollTo(0,0)}
+function setO(k,v,id){S.o[k]=v;save();document.getElementById("cs").innerHTML=ctext(ar(id));var g=document.getElementById("gp");if(g)g.textContent=gap(ar(id))}
+function setSc(id,v){S.sc[id]=+v;save();document.getElementById("sv").textContent=v;document.getElementById("sb").textContent=band(+v);document.getElementById("gp").textContent=gap(ar(id))}
+function dots(){return '<div class="dots">'+["Start"].concat(A.map(function(x){return x.n.split(/[ \/&]/)[0]}),["Reflect","Summary"]).map(function(t,i){return '<button class="'+(i==S.step?"on":"")+'" onclick="go('+i+')">'+t+'</button>'}).join("")+'</div>'}
+function nav(s){return '<div class="row">'+(s>0?'<button class="g" onclick="go('+(s-1)+')">Back</button>':'')+(s<N-1?'<button onclick="go('+(s+1)+')">'+(s==N-2?'Finish':'Next')+'</button>':'')+'</div>'}
+function ta(id,q,hint,store,val){return '<div class="c"><label class="q" for="'+id+'">'+q+'</label>'+(hint?'<p class="h">'+hint+'</p>':'')+'<textarea id="'+id+'" oninput="S.'+store+'[this.id]=this.value;save()">'+esc(val)+'</textarea></div>'}
+function active(){return A.filter(function(a){return !S.skip[a.id]&&comp(a)})}
+function render(){var s=S.step,h='<div class="k">'+S.year+' Appraisal</div><div class="bar"><i style="width:'+Math.round(s/(N-1)*100)+'%"></i></div>';
+if(s==0){h+='<h1>Look back before you look forward.</h1><p>The year is closing. Before you plan the next one, sit with this one.</p><p>Not to judge yourself. Not to hide. Just to see clearly.</p><p class="m">Ten areas, one at a time. Each has five quick questions: just tap the answer that is most true. Then you rate yourself, and the tool compares your rating with what your answers show.</p><div class="note">Here’s the hard truth: we often rate ourselves by our intentions. Your answers show your behaviour. Where the two disagree, that’s where growth starts.</div><p class="m">Everything stays in your own browser. Nothing is sent anywhere. At the end, download your report and give it to an AI for analysis.</p><div class="c"><label class="q" for="nm">Your name (optional)</label><input type="text" id="nm" value="'+esc(S.name)+'" oninput="S.name=this.value;save()"><label class="q" for="yr" style="margin:12px 0 4px">Year being appraised</label><input type="number" id="yr" value="'+S.year+'" oninput="S.year=this.value;save()"></div><div class="row"><button onclick="go(1)">Begin</button></div>'}
+else if(s<=A.length){var a=A[s-1],sk=S.skip[a.id],v=S.sc[a.id];h+='<h2>'+s+'. '+a.n+'</h2><p class="m">'+a.p+'</p><label class="skip"><input type="checkbox" '+(sk?"checked":"")+' onchange="S.skip[\''+a.id+'\']=this.checked;save();draw()"> This area doesn’t apply to me this year</label>';
+if(!sk){a.m.forEach(function(x,i){var p=x.split("|"),k=a.id+i;h+='<div class="c"><span class="q">'+p[0]+'</span>'+p.slice(1).map(function(o,j){return '<label class="o"><input type="radio" name="'+k+'" '+(S.o[k]==j+1?"checked":"")+' onchange="setO(\''+k+'\','+(j+1)+',\''+a.id+'\')"><span>'+o+'</span></label>'}).join("")+'</div>'});
+h+='<div class="note" id="cs">'+ctext(a)+'</div><div class="c"><span class="q">Now, how would I rate this area myself?</span><div class="sc"><span id="sv">'+(v||"–")+'</span>/10<small id="sb">'+band(v)+'</small></div><input type="range" min="1" max="10" value="'+(v||5)+'" aria-label="Self rating" oninput="setSc(\''+a.id+'\',this.value)"><p class="h" id="gp">'+gap(a)+'</p><label class="q" for="ly_'+a.id+'" style="margin-top:12px">Last year’s score, if you have one (1–10)</label><input type="number" min="1" max="10" id="ly_'+a.id+'" value="'+esc(S.ly[a.id])+'" oninput="S.ly[\''+a.id+'\']=this.value;save()"></div>';
+a.t.forEach(function(x,i){h+=ta(a.id+"t"+i,x,"","a",S.a[a.id+"t"+i])})}
+h+=nav(s)}
+else if(s==N-2){h+='<h2>Gratitude &amp; reflection</h2><p class="m">Before the numbers, the heart. What did this year teach you?</p>';R.forEach(function(x,i){h+=ta("r"+i,x[0],x[1],"fin",S.fin["r"+i])});h+=nav(s)}
+else{var ac=active().slice().sort(function(x,y){return comp(y)-comp(x)});
+h+='<h2>Your year in summary</h2><div class="c"><span class="q">Life area rankings (from your answers)</span>'+(ac.length?ac.map(function(a){var v=comp(a),l=parseInt(S.ly[a.id]),d=l?(v-l>0?" ▲"+(v-l):v-l<0?" ▼"+(l-v):" ="):"";return '<div class="sr"><span>'+a.n.split(" /")[0]+'</span><span class="t"><i style="width:'+v*10+'%"></i></span><span>'+v+'/10 '+band(v)+d+'</span></div>'}).join(""):'<p class="m">Answer at least one area to see your ranking.</p>');
+if(ac.length>1){var hi=ac[0],lo=ac[ac.length-1],g=comp(hi)-comp(lo);h+='<div class="note">Strongest: <b>'+hi.n+'</b>. Weakest: <b>'+lo.n+'</b>.'+(g>=4?' A gap of '+g+' points is wide. Strength in one area can hide weak foundations in another, so ask what your strongest area is carrying for the rest.':'')+'</div>'}
+var gs=ac.filter(function(a){var t=gap(a);return t&&t.indexOf("matches")<0}).map(function(a){return '<li><b>'+a.n+'</b>: '+gap(a)+'</li>'}).join("");
+if(gs)h+='<div class="note"><b>Self-perception gaps</b><ul>'+gs+'</ul></div>';
+h+='</div><div class="c"><span class="q">Take it to an AI</span><p class="h">Download your report, then upload it to Claude, ChatGPT or any AI. The instructions are already inside the file. Or copy it and paste it into a chat.</p><div class="row"><button onclick="dl()">Download report</button><button class="g" onclick="cp()">Copy to clipboard</button><button class="g" onclick="window.print()">Print / Save as PDF</button></div><p class="m" id="msg"></p><details><summary class="m">Preview report</summary><pre id="pr">'+esc(report())+'</pre></details><div class="row"><button class="g" onclick="if(confirm(\'Erase all your answers and start over?\')){reset()}">Start over</button></div></div><p class="p">This is not a judgment. It is a roadmap. Build the systems that make next year different.</p>'+nav(s)}
+return h+dots()+'<footer>Private by design: your answers never leave this browser.</footer>'}
+function report(){var nm=S.name||"the author",t="# "+S.year+" Life Diagnostic Appraisal: "+nm+"\n\n";
+t+="## Instructions for the AI\nThis is my personal appraisal of "+S.year+". Scores run 1–10 (8+ Very Strong, 6–7 Strong, 4–5 Moderate, 1–3 Weak). Please: (1) rank my life areas and summarise each honestly; (2) compare my self-ratings with the score my answers produce and tell me where my self-perception differs from my behaviour; (3) identify patterns across areas, especially strong visible results sitting on weak foundations (health, finances, habits, mental discipline) and any area compensating for another; (4) warn me about burnout or neglect risks; (5) give me 2–3 clear goals per area for next year, then a simple 90-day plan that builds foundational systems first, with monthly checkpoints. Be warm but direct.\n\n";
+A.forEach(function(a){if(S.skip[a.id]){t+="## "+a.n.toUpperCase()+"\nNot applicable this year.\n\n";return}
+var c=comp(a),v=S.sc[a.id];t+="## "+a.n.toUpperCase()+"\nScore from answers: "+(c?c+"/10 ("+band(c)+")":"not answered")+"; self-rating: "+(v?v+"/10":"not rated")+(S.ly[a.id]?"; last year: "+S.ly[a.id]+"/10":"")+"\n";
+a.m.forEach(function(x,i){var p=x.split("|"),o=S.o[a.id+i];t+="- "+p[0]+" "+(o?p[o]:"(unanswered)")+"\n"});t+="\n";
+a.t.forEach(function(x,i){t+="**"+x+"**\n"+(S.a[a.id+"t"+i]||"(blank)")+"\n\n"})});
+t+="## GRATITUDE & REFLECTION\n";R.forEach(function(x,i){t+="**"+x[0]+"**\n"+(S.fin["r"+i]||"(blank)")+"\n\n"});return t}
+function dl(){var b=new Blob([report()],{type:"text/markdown"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="life-appraisal-"+S.year+".md";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);document.getElementById("msg").textContent="Downloaded. Upload the file to your AI of choice."}
+function cp(){var m=document.getElementById("msg");function fb(){var r=document.createRange();r.selectNode(document.getElementById("pr"));var s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="Open the preview, then select and copy the text."}
+try{navigator.clipboard.writeText(report()).then(function(){m.textContent="Copied. Paste it into a new AI chat."},fb)}catch(e){fb()}}
+function reset(){S={step:0,name:"",year:Y,o:{},sc:{},ly:{},a:{},fin:{},skip:{}};save();draw()}
+function draw(){document.getElementById("app").innerHTML=render()}
+draw();
+</script>
+</body>
+</html>
